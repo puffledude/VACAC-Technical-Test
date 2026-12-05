@@ -3,7 +3,11 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Placement
+  - Simulation
+  - Spawner
+  - Placeable
   layers:
   - Default
   - TransparentFX
