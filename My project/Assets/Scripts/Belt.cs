@@ -13,13 +13,21 @@ public class Belt : MonoBehaviour
     //{
 
     //}
+    [SerializeField] private float speed = 5f;
 
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        //Vector3 forward = this.transform.up;
+        Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
+        if (rb != null) rb.linearVelocity = Vector3.zero;
+    }
 
     private void OnCollisionStay(Collision collision)
     {
         Vector3 forward = this.transform.up;
         Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
-        rb.AddForce(forward * 10f, ForceMode.Force);
+        if (rb != null) rb.AddForce(forward * speed, ForceMode.Force);
     }
 
 }

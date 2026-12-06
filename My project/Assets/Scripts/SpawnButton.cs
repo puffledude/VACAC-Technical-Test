@@ -11,7 +11,7 @@ public class SpawnButton : MonoBehaviour
     {
         if (prefabToSpawn != null)
         {
-            GameObject spawnedObject = Instantiate(prefabToSpawn, Vector3.zero, Quaternion.Euler(spawnAngle));
+            GameObject spawnedObject = Instantiate(prefabToSpawn, Vector3.zero, Quaternion.identity);
             if (itemPlacer != null)
             {
                 itemPlacer.GetComponent<ItemPlacer>().SetCurrentObject(spawnedObject);

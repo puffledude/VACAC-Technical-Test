@@ -1,13 +1,17 @@
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Manager : MonoBehaviour
 {
     [SerializeField] bool simulating = false;
     float cooldown;
+    int currentScore = 0;
+    [SerializeField] TMP_Text scoreText;
     [SerializeField] GameObject[] PlacementPieces;
     [SerializeField] GameObject[] SimulationPieces;
+    [SerializeField] ItemPlacer itemPlacer;
     InputAction pauseAction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,7 +46,8 @@ public class Manager : MonoBehaviour
 
     private void pauseSimulation()
     {
-        foreach(GameObject piece in PlacementPieces)
+        itemPlacer.gameObject.SetActive(true);
+        foreach (GameObject piece in PlacementPieces)
         {
             piece.SetActive(true);
         }
@@ -55,6 +60,8 @@ public class Manager : MonoBehaviour
 
     private void resumeSimulation()
     {
+        itemPlacer.Reset();
+        itemPlacer.gameObject.SetActive(false);
         foreach(GameObject piece in PlacementPieces)
         {
             piece.SetActive(false);
@@ -64,5 +71,30 @@ public class Manager : MonoBehaviour
             piece.SetActive(true);
         }
         Time.timeScale = 1f;
+    }
+
+    public void addScore(int score)
+    {
+        currentScore += score;
+        scoreText.text = ("Collected: " + currentScore.ToString());
+    }
+
+    public void clearPhysics()
+    {
+        GameObject[] physicsObjects = GameObject.FindGameObjectsWithTag("Physics");
+        foreach(GameObject obj in physicsObjects)
+        {
+            Destroy(obj);
+        }
+    }
+
+    public void deleteAll()
+    {
+        clearPhysics();
+        GameObject[] placeableObjects = GameObject.FindGameObjectsWithTag("Placeable");
+        foreach(GameObject obj in placeableObjects)
+        {
+            Destroy(obj);
+        }
     }
 }

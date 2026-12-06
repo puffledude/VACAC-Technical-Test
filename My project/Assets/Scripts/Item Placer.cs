@@ -11,6 +11,7 @@ public class ItemPlacer : MonoBehaviour
     InputAction rotateLeft;
     InputAction rotateRight;
     InputAction delete;
+    Vector3 objePrevPos;
     float cooldown = 0.5f;
     // Update is called once per frame
     void Start()
@@ -47,6 +48,7 @@ public class ItemPlacer : MonoBehaviour
                     if (hit.collider.gameObject.CompareTag("Placeable"))
                     {
                         currentObject = hit.collider.gameObject;
+                        objePrevPos = currentObject.transform.position;
                     }
                 }
             }
@@ -57,8 +59,9 @@ public class ItemPlacer : MonoBehaviour
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
-                    currentObject.transform.position = hit.point + new Vector3(0, 1, 0);
+                    currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
                     currentObject = null;
+                    objePrevPos = Vector3.zero;
                 }
             }
 
@@ -72,7 +75,7 @@ public class ItemPlacer : MonoBehaviour
             {
                 //if (hit.collider.gameObject.CompareTag("Placeable"))
                 //{
-                    currentObject.transform.position = hit.point+new Vector3(0,1,0);
+                currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
                 //}
                 //else
                 //{
@@ -82,12 +85,28 @@ public class ItemPlacer : MonoBehaviour
             }
             if (rotateLeft.IsPressed()&& cooldown <= 0f)
             {
-                currentObject.transform.Rotate(Vector3.forward, -90f);
+                //if(currentObject.GetComponent<AngledBelt>() != null)
+                //{
+                //    currentObject.transform.Rotate(Vector3.up , -90f);
+                //}
+                //else
+                //{
+                    currentObject.transform.Rotate(Vector3.up, -90f);
+
+                //}
                 cooldown = 0.5f;
             }
             if (rotateRight.IsPressed()&& cooldown <= 0f)
             {
-                currentObject.transform.Rotate(Vector3.forward, 90f);
+                //if (currentObject.GetComponent<AngledBelt>() != null)
+                //{
+                   
+                //    currentObject.transform.Rotate(Vector3.up, 90f);
+                //}
+                //else
+                //{
+                    currentObject.transform.Rotate(Vector3.up, 90f);
+                //}
                 cooldown = 0.5f;
             }
             if (delete.IsPressed()&& cooldown <= 0f)
@@ -97,5 +116,26 @@ public class ItemPlacer : MonoBehaviour
             }
         }
         cooldown -= Time.unscaledDeltaTime;
+    }
+
+    private void CancelPlacement()
+    {
+        if (currentObject != null)
+        {
+            if(objePrevPos == Vector3.zero)
+            {
+                Destroy(currentObject);
+            }
+            else
+            {
+                currentObject.transform.position = objePrevPos;
+                currentObject = null;
+            }
+               
+        }
+    }
+    public void Reset()
+    {
+        CancelPlacement();
     }
 }

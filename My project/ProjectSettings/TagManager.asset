@@ -8,6 +8,7 @@ TagManager:
   - Simulation
   - Spawner
   - Placeable
+  - Physics
   layers:
   - Default
   - TransparentFX
