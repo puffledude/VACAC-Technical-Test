@@ -1,6 +1,8 @@
 using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.UI;
 
 public class ItemPlacer : MonoBehaviour
 {
@@ -8,6 +10,7 @@ public class ItemPlacer : MonoBehaviour
     //[SerializeField] private GameObject activePrefab;
     [SerializeField] GameObject currentObject;
     [SerializeField] private Camera mainCamera;
+    [SerializeField] RawImage rotationArrow;
     InputAction rotateLeft;
     InputAction rotateRight;
     InputAction delete;
@@ -69,6 +72,7 @@ public class ItemPlacer : MonoBehaviour
                     currentObject = null;
                     objePrevPos = Vector3.zero;
                     objePrevRot = Quaternion.identity;
+                    rotationArrow.gameObject.transform.rotation = Quaternion.identity;
                 }
             }
 
@@ -78,6 +82,8 @@ public class ItemPlacer : MonoBehaviour
         {
             // Move the object to the mouse position.
             RaycastHit hit;
+            rotationArrow.gameObject.transform.rotation = Quaternion.Euler(0, 0, -currentObject.transform.rotation.eulerAngles.y +180f);
+
             if (Physics.Raycast(ray, out hit))
             {
                 currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
