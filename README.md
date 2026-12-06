@@ -24,3 +24,10 @@ E and Q: Rotate pieces.
 Backspace: While holding a piece, deletes it.
 Space: Pause and Unpause the simulation.
 You can only place pieces whilst not simulating.
+
+There were a couple bugs I admittedly couldn't quite get completly fixed.
+To place a spawner ontop of a conveyer. The simulation must be run to allow the gravity to pull the 
+conveyer to the floor.
+Picking up already placed items can also cause some issues, you can only pick up an item and then put it down.
+You cannot repickup an item until the simulation has been started and then paused again.
+There can also be occasional physics quirks
