@@ -1,3 +1,23 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4c4acb2d24f17a2572d253c768c33c403b7d5469596165c7ea146ff9276180cd
-size 69
+Technical Test for VacAc.
+Contains a demo of a conveyer belt system.
+
+Created by Joe Derrett for VACAC.
+With assets provided by VACAC.
+Title menu music Rollin at 5 by Kevin Macleod
+
+
+Tools used:
+Basic unity packages.
+TMPro for text and UI.
+Brief claude usage to fix a couple bugs.
+Lots of google.
+
+
+Controls:
+WASD: Move camera
+Scroll Wheel: Zoom in and out.
+Left click: Interact with buttons.
+E and Q: Rotate pieces.
+Backspace: While holding a piece, deletes it.
+Space: Pause and Unpause the simulation.
+You can only place pieces whilst not simulating.
