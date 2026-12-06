@@ -12,6 +12,7 @@ public class ItemPlacer : MonoBehaviour
     InputAction rotateRight;
     InputAction delete;
     Vector3 objePrevPos;
+    Quaternion objePrevRot;
     float cooldown = 0.5f;
     // Update is called once per frame
     void Start()
@@ -45,10 +46,15 @@ public class ItemPlacer : MonoBehaviour
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
+
                     if (hit.collider.gameObject.CompareTag("Placeable"))
                     {
                         currentObject = hit.collider.gameObject;
-                        objePrevPos = currentObject.transform.position;
+                        Transform parentTransform = currentObject.transform.parent;
+
+                        objePrevPos = parentTransform.position;
+                        objePrevRot = parentTransform.rotation;
+                        parentTransform.rotation = Quaternion.identity;
                     }
                 }
             }
@@ -62,6 +68,7 @@ public class ItemPlacer : MonoBehaviour
                     currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
                     currentObject = null;
                     objePrevPos = Vector3.zero;
+                    objePrevRot = Quaternion.identity;
                 }
             }
 
@@ -73,40 +80,17 @@ public class ItemPlacer : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit))
             {
-                //if (hit.collider.gameObject.CompareTag("Placeable"))
-                //{
                 currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
-                //}
-                //else
-                //{
-                //    currentObject.transform.position = hit.point;
-                //}
-                //cooldown = 0.5f;
             }
             if (rotateLeft.IsPressed()&& cooldown <= 0f)
             {
-                //if(currentObject.GetComponent<AngledBelt>() != null)
-                //{
-                //    currentObject.transform.Rotate(Vector3.up , -90f);
-                //}
-                //else
-                //{
                     currentObject.transform.Rotate(Vector3.up, -90f);
-
-                //}
                 cooldown = 0.5f;
             }
             if (rotateRight.IsPressed()&& cooldown <= 0f)
             {
-                //if (currentObject.GetComponent<AngledBelt>() != null)
-                //{
-                   
-                //    currentObject.transform.Rotate(Vector3.up, 90f);
-                //}
-                //else
-                //{
+                
                     currentObject.transform.Rotate(Vector3.up, 90f);
-                //}
                 cooldown = 0.5f;
             }
             if (delete.IsPressed()&& cooldown <= 0f)

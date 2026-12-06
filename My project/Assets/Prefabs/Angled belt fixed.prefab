@@ -115,7 +115,7 @@ Transform:
   m_GameObject: {fileID: 2351837503100265570}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2785.1914, y: -0, z: 918.9069}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -315,13 +315,13 @@ GameObject:
   - component: {fileID: 7431422054478869584}
   - component: {fileID: 8428763580716099774}
   - component: {fileID: 6785234271661626623}
-  - component: {fileID: 7144920521999257433}
   - component: {fileID: 8063346642032994147}
-  - component: {fileID: 8509494724383036673}
   - component: {fileID: 130063099092803798}
+  - component: {fileID: 1289860714957116068}
+  - component: {fileID: 6669960714846305061}
   m_Layer: 0
   m_Name: Angled Belt(Clone)
-  m_TagString: Placeable
+  m_TagString: Placement
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -335,7 +335,7 @@ Transform:
   m_GameObject: {fileID: 6715860591106040016}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5735764, y: 0, z: 0, w: 0.8191521}
-  m_LocalPosition: {x: 1.5817871, y: 0, z: 1.2119751}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -402,7 +402,32 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!54 &7144920521999257433
+--- !u!114 &8063346642032994147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715860591106040016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea935e8eecc462d4c8745864907bbce6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Belt
+  speed: 5
+--- !u!114 &130063099092803798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715860591106040016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1e57e7fb4aeec347a0de8f97e6ba76b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AngledBelt
+--- !u!54 &1289860714957116068
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -425,24 +450,11 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &8063346642032994147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6715860591106040016}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea935e8eecc462d4c8745864907bbce6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Belt
-  speed: 5
---- !u!64 &8509494724383036673
+--- !u!64 &6669960714846305061
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -464,15 +476,3 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4234440726998087833, guid: 7989c86c18bcd5c47b3895478d1e8aee, type: 3}
---- !u!114 &130063099092803798
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6715860591106040016}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1e57e7fb4aeec347a0de8f97e6ba76b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AngledBelt

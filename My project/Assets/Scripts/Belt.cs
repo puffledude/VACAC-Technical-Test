@@ -25,6 +25,7 @@ public class Belt : MonoBehaviour
 
     private void OnCollisionStay(Collision collision)
     {
+        if(collision.gameObject.CompareTag("Placeable")) return;
         Vector3 forward = this.transform.up;
         Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
         if (rb != null) rb.AddForce(forward * speed, ForceMode.Force);

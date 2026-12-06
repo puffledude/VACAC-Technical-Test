@@ -297,7 +297,7 @@ Transform:
   m_GameObject: {fileID: 7281123036325777893}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2786.4016, y: 0.19656, z: 919.2992}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -334,7 +334,7 @@ Transform:
   m_GameObject: {fileID: 7339959174865482524}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -2.1396484, y: -0.06584661, z: -0.56518555}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -461,4 +461,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea935e8eecc462d4c8745864907bbce6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Belt
-  speed: 20
+  speed: 10
