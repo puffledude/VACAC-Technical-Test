@@ -31,8 +31,29 @@ public class ItemPlacer : MonoBehaviour
         {
             Destroy(currentObject);
         }
+
         currentObject = obj;
+        SetPhysicsState(currentObject, true);
     }
+
+    private void SetPhysicsState(GameObject obj, bool held)
+    {
+        Rigidbody[] rigidbodies = obj.GetComponentsInChildren<Rigidbody>();
+
+        foreach (Rigidbody rigidbody in rigidbodies)
+        {
+            rigidbody.isKinematic = held;
+            rigidbody.useGravity = !held;
+
+            if (!held)
+            {
+                rigidbody.WakeUp();
+            }
+        }
+    }
+
+
+
 
     void Update()
     {
@@ -52,12 +73,14 @@ public class ItemPlacer : MonoBehaviour
 
                     if (hit.collider.gameObject.CompareTag("Placeable"))
                     {
-                        currentObject = hit.collider.gameObject;
-                        Transform parentTransform = currentObject.transform.parent;
+                        GameObject hitobj = hit.collider.gameObject;
+                        Transform parentTransform = hitobj.transform.parent;
+                        SetCurrentObject(parentTransform.gameObject);
+                        SetPhysicsState(currentObject, true);
 
-                        objePrevPos = parentTransform.position;
-                        objePrevRot = parentTransform.rotation;
-                        parentTransform.rotation = Quaternion.identity;
+                        objePrevPos = currentObject.transform.position;
+                        objePrevRot = currentObject.transform.rotation;
+                        currentObject.transform.rotation = Quaternion.identity;
                     }
                 }
             }
@@ -69,6 +92,8 @@ public class ItemPlacer : MonoBehaviour
                 if (Physics.Raycast(ray, out hit))
                 {
                     currentObject.transform.position = hit.point + new Vector3(0, 0.4f, 0);
+                    SetPhysicsState(currentObject, false);
+
                     currentObject = null;
                     objePrevPos = Vector3.zero;
                     objePrevRot = Quaternion.identity;
@@ -90,7 +115,7 @@ public class ItemPlacer : MonoBehaviour
             }
             if (rotateLeft.IsPressed()&& cooldown <= 0f)
             {
-                    currentObject.transform.Rotate(Vector3.up, -90f);
+                    currentObject.transform.parent.Rotate(Vector3.up, -90f);
                 cooldown = 0.5f;
             }
             if (rotateRight.IsPressed()&& cooldown <= 0f)

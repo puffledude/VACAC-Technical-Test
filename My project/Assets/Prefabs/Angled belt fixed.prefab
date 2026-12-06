@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 1593576853020772946}
   m_Layer: 0
   m_Name: Angled belt fixed
-  m_TagString: Untagged
+  m_TagString: Shell
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -321,7 +321,7 @@ GameObject:
   - component: {fileID: 6669960714846305061}
   m_Layer: 0
   m_Name: Angled Belt(Clone)
-  m_TagString: Placement
+  m_TagString: Placeable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
