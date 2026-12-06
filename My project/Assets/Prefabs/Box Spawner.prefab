@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d862419245b8443935e07ed3d05386, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8597960618773247163}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d862419245b8443935e07ed3d05386, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7722522402953751727}
   m_SourcePrefab: {fileID: 100100000, guid: 60d862419245b8443935e07ed3d05386, type: 3}
 --- !u!1 &8858185060020781465 stripped
 GameObject:
@@ -92,9 +95,23 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.0026262207, y: 0.005232567, z: 0.0025747765}
   m_Center: {x: 0.000009299198, y: 0.0000038054998, z: 0.0012815533}
+--- !u!114 &7722522402953751727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8858185060020781465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14d1c1d59f3bb84aa3fb819fd420fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
+  prefabToSpawn: {fileID: 5125199517590590471, guid: dbd984efc5773e54886775cc1ff7bc16, type: 3}
+  cooldown: 5

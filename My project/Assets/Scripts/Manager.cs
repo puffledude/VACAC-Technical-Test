@@ -16,6 +16,7 @@ public class Manager : MonoBehaviour
         //SimulationPieces = GameObject.FindGameObjectsWithTag("Simulation");
         pauseAction = InputSystem.actions.FindAction("Jump");
         cooldown = 1f;
+        pauseSimulation();
     }
 
     // Update is called once per frame

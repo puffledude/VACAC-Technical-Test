@@ -225,6 +225,7 @@ GameObject:
   - component: {fileID: 440188344}
   - component: {fileID: 440188343}
   - component: {fileID: 440188342}
+  - component: {fileID: 440188345}
   m_Layer: 5
   m_Name: Angled
   m_TagString: Untagged
@@ -295,7 +296,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 440188343}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 440188345}
+        m_TargetAssemblyTypeName: SpawnButton, Assembly-CSharp
+        m_MethodName: SpawnPrefab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &440188343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,6 +347,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440188340}
   m_CullTransparentMesh: 1
+--- !u!114 &440188345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440188340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af052cd35d7505a459a57fcb75a75cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnButton
+  prefabToSpawn: {fileID: 2175343843974426069, guid: f1ad8b5cc3126f54e91e487a6db3e485, type: 3}
+  itemPlacer: {fileID: 87849399}
+  spawnAngle: {x: -70, y: 0, z: 0}
 --- !u!1 &469643275
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,8 +374,9 @@ GameObject:
   - component: {fileID: 469643279}
   - component: {fileID: 469643278}
   - component: {fileID: 469643277}
+  - component: {fileID: 469643280}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Can Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -416,7 +445,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 469643278}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 469643280}
+        m_TargetAssemblyTypeName: SpawnButton, Assembly-CSharp
+        m_MethodName: SpawnPrefab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &469643278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,6 +496,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 469643275}
   m_CullTransparentMesh: 1
+--- !u!114 &469643280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469643275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af052cd35d7505a459a57fcb75a75cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnButton
+  prefabToSpawn: {fileID: 5724523655022786419, guid: 705f3210d3c5d5642bbeefa0256b5708, type: 3}
+  itemPlacer: {fileID: 87849399}
+  spawnAngle: {x: 0, y: 0, z: 0}
 --- !u!1 &498369911
 GameObject:
   m_ObjectHideFlags: 0
@@ -987,6 +1043,7 @@ GameObject:
   - component: {fileID: 766382569}
   - component: {fileID: 766382568}
   - component: {fileID: 766382567}
+  - component: {fileID: 766382570}
   m_Layer: 5
   m_Name: Short Belt
   m_TagString: Untagged
@@ -1057,7 +1114,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 766382568}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 766382570}
+        m_TargetAssemblyTypeName: SpawnButton, Assembly-CSharp
+        m_MethodName: SpawnPrefab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &766382568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1096,6 +1165,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 766382565}
   m_CullTransparentMesh: 1
+--- !u!114 &766382570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766382565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af052cd35d7505a459a57fcb75a75cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnButton
+  prefabToSpawn: {fileID: 1283801498926790097, guid: 1b21f491ba14f7448900193bd8668855, type: 3}
+  itemPlacer: {fileID: 87849399}
+  spawnAngle: {x: -90, y: 0, z: 0}
 --- !u!1 &830186097
 GameObject:
   m_ObjectHideFlags: 0
@@ -2129,6 +2213,7 @@ GameObject:
   - component: {fileID: 2015294019}
   - component: {fileID: 2015294018}
   - component: {fileID: 2015294017}
+  - component: {fileID: 2015294020}
   m_Layer: 5
   m_Name: Belt
   m_TagString: Untagged
@@ -2199,7 +2284,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2015294018}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2015294020}
+        m_TargetAssemblyTypeName: SpawnButton, Assembly-CSharp
+        m_MethodName: SpawnPrefab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2015294018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2238,6 +2335,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015294015}
   m_CullTransparentMesh: 1
+--- !u!114 &2015294020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015294015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af052cd35d7505a459a57fcb75a75cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnButton
+  prefabToSpawn: {fileID: 1604982932466725418, guid: eadf73065b6be0a48aeebcadb72b949e, type: 3}
+  itemPlacer: {fileID: 87849399}
+  spawnAngle: {x: -90, y: 0, z: 0}
 --- !u!1 &2063367198
 GameObject:
   m_ObjectHideFlags: 0
@@ -2250,6 +2362,7 @@ GameObject:
   - component: {fileID: 2063367202}
   - component: {fileID: 2063367201}
   - component: {fileID: 2063367200}
+  - component: {fileID: 2063367203}
   m_Layer: 5
   m_Name: Box Spawner
   m_TagString: Untagged
@@ -2320,7 +2433,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2063367201}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2063367203}
+        m_TargetAssemblyTypeName: SpawnButton, Assembly-CSharp
+        m_MethodName: SpawnPrefab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2063367201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2359,6 +2484,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2063367198}
   m_CullTransparentMesh: 1
+--- !u!114 &2063367203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063367198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af052cd35d7505a459a57fcb75a75cba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnButton
+  prefabToSpawn: {fileID: 8858185060020781465, guid: 4b84855116024154094a24416d162438, type: 3}
+  itemPlacer: {fileID: 87849399}
+  spawnAngle: {x: -90, y: 0, z: 0}
 --- !u!1 &2105862142
 GameObject:
   m_ObjectHideFlags: 0

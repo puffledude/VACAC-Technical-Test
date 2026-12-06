@@ -6,20 +6,26 @@ public class ItemPlacer : MonoBehaviour
 {
 
     //[SerializeField] private GameObject activePrefab;
-    private GameObject currentObject;
+    [SerializeField] GameObject currentObject;
     [SerializeField] private Camera mainCamera;
     InputAction rotateLeft;
     InputAction rotateRight;
-
+    InputAction delete;
+    float cooldown = 0.5f;
     // Update is called once per frame
     void Start()
     {
         rotateLeft = InputSystem.actions.FindAction("RotateL");
         rotateRight = InputSystem.actions.FindAction("RotateR");
+        delete = InputSystem.actions.FindAction("Delete");
     }
 
     public void SetCurrentObject(GameObject obj)
     {
+        if (currentObject != null)
+        {
+            Destroy(currentObject);
+        }
         currentObject = obj;
     }
 
@@ -32,21 +38,26 @@ public class ItemPlacer : MonoBehaviour
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
+            cooldown = 0.5f;
             if (currentObject == null)
             {
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
-                    currentObject = hit.collider.gameObject;
+                    if (hit.collider.gameObject.CompareTag("Placeable"))
+                    {
+                        currentObject = hit.collider.gameObject;
+                    }
                 }
             }
-            if (currentObject != null)
+            else if (currentObject != null)
             {
+
                 // Place the object at the mouse position.
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
-                    currentObject.transform.position = hit.point;
+                    currentObject.transform.position = hit.point + new Vector3(0, 1, 0);
                     currentObject = null;
                 }
             }
@@ -59,16 +70,32 @@ public class ItemPlacer : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit))
             {
-                currentObject.transform.position = hit.point;
+                //if (hit.collider.gameObject.CompareTag("Placeable"))
+                //{
+                    currentObject.transform.position = hit.point+new Vector3(0,1,0);
+                //}
+                //else
+                //{
+                //    currentObject.transform.position = hit.point;
+                //}
+                //cooldown = 0.5f;
             }
-            if (rotateLeft.IsPressed())
+            if (rotateLeft.IsPressed()&& cooldown <= 0f)
             {
-                currentObject.transform.Rotate(Vector3.up, -90f);
+                currentObject.transform.Rotate(Vector3.forward, -90f);
+                cooldown = 0.5f;
             }
-            if (rotateRight.IsPressed())
+            if (rotateRight.IsPressed()&& cooldown <= 0f)
             {
-                currentObject.transform.Rotate(Vector3.up, 90f);
+                currentObject.transform.Rotate(Vector3.forward, 90f);
+                cooldown = 0.5f;
+            }
+            if (delete.IsPressed()&& cooldown <= 0f)
+            {
+                Destroy(currentObject);
+                currentObject = null;
             }
         }
+        cooldown -= Time.unscaledDeltaTime;
     }
 }
